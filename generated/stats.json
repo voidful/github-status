@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:36:29.633Z",
+  "generatedAt": "2026-12-02T15:11:09.792Z",
   "owner": {
     "login": "voidful",
     "id": 10904842,
@@ -12,7 +12,7 @@
     "profileUrl": "https://github.com/voidful",
     "avatarUrl": "https://avatars.githubusercontent.com/u/10904842?v=4",
     "createdAt": "2015-02-08T05:15:03Z",
-    "followers": 530,
+    "followers": 531,
     "following": 337,
     "publicRepos": 229,
     "publicGists": 5
@@ -27,65 +27,65 @@
     "archivedRepoCount": 2
   },
   "totals": {
-    "stars": 4445,
+    "stars": 4447,
     "forks": 638,
-    "watchers": 4445,
+    "watchers": 4447,
     "openIssues": 76,
-    "sizeKB": 60766039,
-    "latestPushAt": "2026-12-01T06:28:12.000Z"
+    "sizeKB": 60792571,
+    "latestPushAt": "2026-12-02T11:20:45.000Z"
   },
   "contributions": {
     "year": 2026,
-    "totalContributions": 2968,
-    "commits": 1606,
-    "issues": 6,
-    "pullRequests": 77,
+    "totalContributions": 3027,
+    "commits": 1628,
+    "issues": 8,
+    "pullRequests": 91,
     "pullRequestReviews": 0,
     "repositories": 47,
-    "restricted": 1232,
+    "restricted": 1253,
     "from": "2026-01-01T00:00:00.000Z",
-    "to": "2026-12-01T08:36:28.970Z"
+    "to": "2026-12-02T15:11:09.076Z"
   },
   "languages": [
     {
       "name": "TypeScript",
       "bytes": 115744270,
-      "percent": 65.36393998255286
+      "percent": 65.16420246803324
     },
     {
       "name": "Python",
-      "bytes": 21741923,
-      "percent": 12.278255762270442
+      "bytes": 21740104,
+      "percent": 12.239712071553082
     },
     {
       "name": "HTML",
-      "bytes": 18341495,
-      "percent": 10.357941506480566
+      "bytes": 18354432,
+      "percent": 10.333573515421094
     },
     {
       "name": "JavaScript",
-      "bytes": 10765313,
-      "percent": 6.079465297292005
+      "bytes": 11296960,
+      "percent": 6.36020589799627
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 3752511,
-      "percent": 2.11914511005918
+      "percent": 2.112669478735508
     },
     {
       "name": "CSS",
       "bytes": 2323336,
-      "percent": 1.3120510835076713
+      "percent": 1.3080417501900568
     },
     {
       "name": "Rust",
       "bytes": 1364076,
-      "percent": 0.7703308491698189
+      "percent": 0.7679768911738344
     },
     {
       "name": "Swift",
       "bytes": 922722,
-      "percent": 0.5210862311247126
+      "percent": 0.5194939086808233
     }
   ],
   "topRepos": [
@@ -109,13 +109,13 @@
       "url": "https://github.com/voidful/awesome-chatgpt-dataset",
       "description": "Unlock the Power of LLM: Explore These Datasets to Train Your Own ChatGPT!",
       "language": "Python",
-      "stars": 773,
+      "stars": 774,
       "forks": 66,
       "openIssues": 1,
       "pushedAt": "2026-10-27T05:08:59Z",
       "archived": false,
       "fork": false,
-      "score": 3224
+      "score": 3228
     },
     {
       "name": "TextRL",
@@ -154,7 +154,7 @@
       "stars": 214,
       "forks": 90,
       "openIssues": 1,
-      "pushedAt": "2026-11-28T18:58:04Z",
+      "pushedAt": "2026-12-02T09:01:25Z",
       "archived": false,
       "fork": false,
       "score": 1036
