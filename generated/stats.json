@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:11:49.138Z",
+  "generatedAt": "2026-12-16T08:43:19.131Z",
   "owner": {
     "login": "voidful",
     "id": 10904842,
@@ -31,61 +31,61 @@
     "forks": 639,
     "watchers": 4460,
     "openIssues": 76,
-    "sizeKB": 60886616,
-    "latestPushAt": "2026-12-15T08:43:45.000Z"
+    "sizeKB": 60887673,
+    "latestPushAt": "2026-12-16T08:36:35.000Z"
   },
   "contributions": {
     "year": 2026,
-    "totalContributions": 4216,
-    "commits": 1696,
+    "totalContributions": 4316,
+    "commits": 1702,
     "issues": 12,
-    "pullRequests": 137,
+    "pullRequests": 138,
     "pullRequestReviews": 0,
     "repositories": 47,
-    "restricted": 2324,
+    "restricted": 2417,
     "from": "2026-01-01T00:00:00.000Z",
-    "to": "2026-12-15T14:11:48.236Z"
+    "to": "2026-12-16T08:43:18.315Z"
   },
   "languages": [
     {
       "name": "TypeScript",
       "bytes": 115744270,
-      "percent": 65.1502146753781
+      "percent": 65.07273946351322
     },
     {
       "name": "Python",
-      "bytes": 21738796,
-      "percent": 12.236348513703966
+      "bytes": 21746480,
+      "percent": 12.226117347221601
     },
     {
       "name": "HTML",
-      "bytes": 18360204,
-      "percent": 10.334604314181044
+      "bytes": 18564038,
+      "percent": 10.436912411860725
     },
     {
       "name": "JavaScript",
       "bytes": 11330631,
-      "percent": 6.377793406597959
+      "percent": 6.37020907402333
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 3752511,
-      "percent": 2.1122159846160655
+      "percent": 2.1097041835156713
     },
     {
       "name": "CSS",
       "bytes": 2323336,
-      "percent": 1.307760973074816
+      "percent": 1.3062058122981028
     },
     {
       "name": "Rust",
       "bytes": 1364076,
-      "percent": 0.7678120414386911
+      "percent": 0.7668989761344666
     },
     {
       "name": "Swift",
       "bytes": 922722,
-      "percent": 0.5193823969488445
+      "percent": 0.5187647587500603
     }
   ],
   "topRepos": [
@@ -96,12 +96,12 @@
       "description": "蒸餾李宏毅老師的skill，結合Karpathy的LLM，Fable 5和GPT6 加持 以及 本人親自訪談",
       "language": "HTML",
       "stars": 1333,
-      "forks": 132,
+      "forks": 133,
       "openIssues": 1,
-      "pushedAt": "2026-08-11T14:05:40Z",
+      "pushedAt": "2026-12-15T18:07:52Z",
       "archived": false,
       "fork": false,
-      "score": 5596
+      "score": 5598
     },
     {
       "name": "awesome-chatgpt-dataset",
@@ -124,12 +124,12 @@
       "description": "Implementation of ChatGPT RLHF (Reinforcement Learning with Human Feedback) on any generation model in huggingface's transformer (blommz-176B/bloom/gpt/bart/T5/MetaICL)",
       "language": "Python",
       "stars": 565,
-      "forks": 60,
+      "forks": 59,
       "openIssues": 5,
       "pushedAt": "2026-11-22T04:12:16Z",
       "archived": false,
       "fork": false,
-      "score": 2380
+      "score": 2378
     },
     {
       "name": "Codec-SUPERB",
