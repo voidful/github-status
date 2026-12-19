@@ -23,14 +23,14 @@
             <text x="28" y="93" class="label" >TypeScript</text>
             
     <rect x="185" y="83" width="290" height="8" rx="4" fill="#eaeef2"/>
-    <rect x="185" y="83" width="188.39" height="8" rx="4" fill="#0969da"/>
+    <rect x="185" y="83" width="188.38" height="8" rx="4" fill="#0969da"/>
             <text x="490" y="93" class="small" >65.0%</text>
           
 
             <text x="28" y="122" class="label" >Python</text>
             
     <rect x="185" y="112" width="290" height="8" rx="4" fill="#eaeef2"/>
-    <rect x="185" y="112" width="35.40" height="8" rx="4" fill="#0969da"/>
+    <rect x="185" y="112" width="35.41" height="8" rx="4" fill="#0969da"/>
             <text x="490" y="122" class="small" >12.2%</text>
           
 
