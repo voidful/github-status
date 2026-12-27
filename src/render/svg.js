@@ -63,10 +63,19 @@ export function metricCell({ x, y, label, value }) {
     ${text(x, y + 25, value, "value")}`;
 }
 
+// Reserve two columns for wide glyphs. Never split a combined emoji or surrogate pair.
+const segments = new Intl.Segmenter("en", { granularity: "grapheme" });
+
 export function truncate(value, maxLength) {
   const textValue = String(value ?? "");
-  if (textValue.length <= maxLength) return textValue;
-  return `${textValue.slice(0, Math.max(0, maxLength - 1))}…`;
+  let width = 0;
+  let kept = "";
+  for (const { segment } of segments.segment(textValue)) {
+    width += /[MW@%]|[^\x00-\xff]/u.test(segment) ? 2 : 1;
+    if (width > maxLength) return kept + "…";
+    if (width < maxLength) kept += segment;
+  }
+  return textValue;
 }
 
 export function progressBar({ x, y, width, percent }) {

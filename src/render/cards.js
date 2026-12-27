@@ -72,7 +72,7 @@ function statRow({ name, label, value, x, y, index, animationProgress }) {
     <g opacity="${opacity}">
       ${icon(name, x, y - 11)}
       ${text(x + 25, y, label, "stat-label")}
-      ${text(x + 218, y, formatAnimatedNumber(value, progress), "stat-value", 'text-anchor="end"')}
+      ${text(x + 218, y, value == null ? "N/A" : formatAnimatedNumber(value, progress), "stat-value", 'text-anchor="end"')}
     </g>`;
 }
 
@@ -85,7 +85,7 @@ export function renderStatsCard(stats, options = {}) {
   const subtitle = `@${stats.owner.login} · updated ${formatDate(stats.generatedAt)}`;
   const latestPush = formatDate(stats.totals.latestPushAt);
   const contributionLabel = stats.contributions ? `Contributions ${stats.contributions.year}` : "Contributions";
-  const contributionTotal = stats.contributions?.totalContributions || 0;
+  const contributionTotal = stats.contributions?.totalContributions ?? null;
   const grade = profileGrade(stats);
   const ringProgress = grade.progress * easeOutCubic((animationProgress - 0.08) / 0.74);
   const ringX = 436;
@@ -97,14 +97,14 @@ export function renderStatsCard(stats, options = {}) {
   const rows = [
     { name: "star", label: "Total Stars", value: stats.totals.stars },
     { name: "fork", label: "Total Forks", value: stats.totals.forks },
-    { name: "issue", label: "Open Issues", value: stats.totals.openIssues },
+    { name: "issue", label: "Open Issues + PRs", value: stats.totals.openIssues },
     { name: "users", label: "Followers", value: stats.owner.followers },
     { name: "pulse", label: contributionLabel, value: contributionTotal },
     { name: "repo", label: "Selected Repos", value: stats.repositoryPolicy.selectedRepoCount },
   ];
 
   const children = `
-    ${text(28, 38, title, "title")}
+    ${text(28, 38, truncate(title, 38), "title")}
     ${text(28, 60, subtitle, "subtitle")}
 
     ${rows.map((row, index) => statRow({ ...row, x: 32, y: 94 + index * 26, index, animationProgress })).join("\n")}
@@ -129,7 +129,14 @@ export function renderLanguagesCard(stats) {
   const height = 92 + Math.max(1, stats.languages.length) * rowHeight;
   const ownerName = stats.owner.displayName || stats.owner.login;
   const title = `${ownerName}'s Top Languages`;
-  const subtitle = `Detailed language bytes from ${stats.repositoryPolicy.selectedRepoCount} selected repositories`;
+  const c = stats.languageCoverage;
+  const selected = stats.repositoryPolicy.selectedRepoCount;
+  const subtitle = c
+    ? `Code bytes from ${c.withBytes} of ${selected} repos · ${c.queried} queried · ${c.empty} empty · ${c.failed} failed`
+    : "Share of measured code bytes · coverage unavailable";
+  const noData = c?.limit === 0 ? "Language collection disabled (MAX_LANGUAGE_REPOS=0)"
+    : c?.failed > 0 ? "No code measured. Check the request failures in the run log."
+    : "No language data available";
 
   const rows = stats.languages.length
     ? stats.languages
@@ -142,24 +149,25 @@ export function renderLanguagesCard(stats) {
           `;
         })
         .join("\n")
-    : text(28, 95, "No language data available", "label");
+    : text(28, 95, noData, "label");
 
   const children = `
-    ${text(28, 38, title, "title")}
+    ${text(28, 38, truncate(title, 38), "title")}
     ${text(28, 60, subtitle, "subtitle")}
     ${rows}
   `;
 
-  return svgDocument({ width, height, children, label: title });
+  const breakdown = stats.languages.map((row) => `${row.name} ${row.percent.toFixed(1)}%`).join(", ");
+  return svgDocument({ width, height, children, label: `${title}. ${subtitle}. ${breakdown || noData}` });
 }
 
 export function renderTopReposCard(stats) {
   const width = 560;
-  const rowHeight = 55;
+  const rowHeight = 64;
   const height = 92 + Math.max(1, stats.topRepos.length) * rowHeight;
   const ownerName = stats.owner.displayName || stats.owner.login;
   const title = `${ownerName}'s Top Repositories`;
-  const subtitle = "Ranked by stars, forks, watchers, and recent activity";
+  const subtitle = "4 × stars + 2 × forks · most recent push breaks ties";
 
   const rows = stats.topRepos.length
     ? stats.topRepos
@@ -173,7 +181,7 @@ export function renderTopReposCard(stats) {
           ].join(" · ");
           return `
             ${text(28, y, truncate(repo.name, 36), "repo")}
-            ${text(28, y + 21, truncate(repo.description || badges, 72), "desc")}
+            ${text(28, y + 21, truncate(repo.description || "No description", 66), "desc")}
             ${text(28, y + 39, badges, "small")}
           `;
         })
@@ -181,12 +189,13 @@ export function renderTopReposCard(stats) {
     : text(28, 95, "No repositories available", "label");
 
   const children = `
-    ${text(28, 38, title, "title")}
+    ${text(28, 38, truncate(title, 38), "title")}
     ${text(28, 60, subtitle, "subtitle")}
     ${rows}
   `;
 
-  return svgDocument({ width, height, children, label: title });
+  const names = stats.topRepos.map((repo) => repo.name).join(", ");
+  return svgDocument({ width, height, children, label: `${title}. ${subtitle}. ${names}` });
 }
 
 export function renderSummaryMarkdown(stats) {

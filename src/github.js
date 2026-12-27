@@ -52,32 +52,57 @@ async function getRepositoryLanguages(owner, repoName, { token = "" } = {}) {
     restUrl(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repoName)}/languages`),
     { token },
   );
-  return data || {};
+  return data;
 }
 
-export async function collectLanguageBytes(repos, { token = "", maxRepos = 100 } = {}) {
+export async function collectLanguageStats(repos, { token = "", maxRepos = 100 } = {}) {
   const languageBytes = new Map();
-  const selectedRepos = repos
+  const eligible = repos
     .filter((repo) => repo.language || repo.size > 0)
     .sort((a, b) => {
       const aTime = new Date(a.pushed_at || a.updated_at || a.created_at || 0).getTime();
       const bTime = new Date(b.pushed_at || b.updated_at || b.created_at || 0).getTime();
       return bTime - aTime;
-    })
-    .slice(0, maxRepos);
+    });
+  const selectedRepos = eligible.slice(0, maxRepos);
+  const coverage = {
+    limit: maxRepos,
+    eligible: eligible.length,
+    queried: selectedRepos.length,
+    withBytes: 0,
+    empty: 0,
+    failed: 0,
+    totalBytes: 0,
+  };
 
   for (const repo of selectedRepos) {
     try {
       const languages = await getRepositoryLanguages(repo.owner.login, repo.name, { token });
-      for (const [language, bytes] of Object.entries(languages)) {
-        languageBytes.set(language, (languageBytes.get(language) || 0) + Number(bytes || 0));
+      if (!languages || typeof languages !== "object" || Array.isArray(languages)) {
+        throw new Error("Invalid language response");
+      }
+      const entries = Object.entries(languages);
+      if (entries.some(([, bytes]) => !Number.isSafeInteger(bytes) || bytes < 0)) {
+        throw new Error("Invalid language byte counts");
+      }
+      if (entries.some(([, bytes]) => bytes > 0)) coverage.withBytes++;
+      else coverage.empty++;
+      for (const [language, bytes] of entries) {
+        coverage.totalBytes += bytes;
+        languageBytes.set(language, (languageBytes.get(language) || 0) + bytes);
       }
     } catch (error) {
+      coverage.failed++;
       console.warn(`Warning: failed to fetch languages for ${repo.full_name}: ${error.message}`);
     }
   }
 
-  return Object.fromEntries(languageBytes.entries());
+  return { bytes: Object.fromEntries(languageBytes), coverage };
+}
+
+// Preserve the original bytes-only interface for callers that do not render a card.
+export async function collectLanguageBytes(repos, options) {
+  return (await collectLanguageStats(repos, options)).bytes;
 }
 
 export async function getCurrentYearContributions(account, { token = "", allowFailure = true } = {}) {

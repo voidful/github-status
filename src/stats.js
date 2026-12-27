@@ -39,7 +39,8 @@ function topRepositories(repos, count) {
       pushedAt: repo.pushed_at || repo.updated_at || repo.created_at || null,
       archived: Boolean(repo.archived),
       fork: Boolean(repo.fork),
-      score: (repo.stargazers_count || 0) * 3 + (repo.forks_count || 0) * 2 + (repo.watchers_count || 0),
+      // REST watchers_count is an alias for stars. Keep the existing effective weights.
+      score: (repo.stargazers_count || 0) * 4 + (repo.forks_count || 0) * 2,
     }))
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
@@ -88,12 +89,14 @@ export function aggregateStats(account, allOwnedRepos, selectedRepos, languageBy
     totals: {
       stars: sumBy(selectedRepos, (repo) => repo.stargazers_count),
       forks: sumBy(selectedRepos, (repo) => repo.forks_count),
-      watchers: sumBy(selectedRepos, (repo) => repo.watchers_count),
+      // Deprecated compatibility field. GitHub's list endpoint does not return subscribers.
+      watchers: sumBy(selectedRepos, (repo) => repo.stargazers_count),
       openIssues: sumBy(selectedRepos, (repo) => repo.open_issues_count),
       sizeKB: sumBy(selectedRepos, (repo) => repo.size),
       latestPushAt: maxDate(selectedRepos.map((repo) => repo.pushed_at)),
     },
     contributions,
+    languageCoverage: options.languageCoverage ?? null,
     languages: languagePercentages(languageBytes, topLanguageCount),
     topRepos: topRepositories(selectedRepos, topRepoCount),
   };

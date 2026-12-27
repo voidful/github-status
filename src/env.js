@@ -12,7 +12,7 @@ function readBoolean(name, fallback) {
 function readInteger(name, fallback, { min = 0, max = Number.MAX_SAFE_INTEGER } = {}) {
   const raw = process.env[name];
   if (raw == null || raw === "") return fallback;
-  const value = Number.parseInt(raw, 10);
+  const value = /^\d+$/.test(raw.trim()) ? Number(raw) : NaN;
   if (!Number.isInteger(value) || value < min || value > max) {
     throw new Error(`Invalid integer environment variable ${name}=${raw}`);
   }

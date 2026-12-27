@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getConfig } from "./env.js";
 import {
-  collectLanguageBytes,
+  collectLanguageStats,
   filterRepositories,
   getAccount,
   getCurrentYearContributions,
@@ -42,7 +42,7 @@ async function main() {
     includeArchived: config.includeArchived,
   });
 
-  const languageBytes = await collectLanguageBytes(selectedRepos, {
+  const { bytes, coverage } = await collectLanguageStats(selectedRepos, {
     token: config.token,
     maxRepos: config.maxLanguageRepos,
   });
@@ -52,11 +52,15 @@ async function main() {
     allowFailure: config.allowGraphqlFailure,
   });
 
-  const stats = aggregateStats(account, allOwnedRepos, selectedRepos, languageBytes, contributions, config);
+  const stats = aggregateStats(account, allOwnedRepos, selectedRepos, bytes, contributions, {
+    ...config,
+    languageCoverage: coverage,
+  });
   await writeOutputFiles(config.outputDir, stats);
 
   console.log(`Wrote stats for ${stats.owner.login}.`);
   console.log(`Selected repositories: ${stats.repositoryPolicy.selectedRepoCount}`);
+  console.log(`Languages: ${coverage.withBytes} with code, ${coverage.empty} empty, ${coverage.failed} failed of ${coverage.queried} queried.`);
   console.log(`Total stars: ${stats.totals.stars}`);
   console.log(`Total forks: ${stats.totals.forks}`);
   if (stats.contributions) {

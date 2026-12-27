@@ -49,6 +49,28 @@ When used from another repository, point the images at your fork:
 ![Top repositories](https://raw.githubusercontent.com/YOUR_LOGIN/github-status/main/generated/top-repos.svg)
 ```
 
+## Check what the cards measure
+
+The language card shows how many selected repositories **contributed code bytes**.
+Check [stats.json](generated/stats.json) under `repositoryPolicy.selectedRepoCount`
+and `languageCoverage`. For example, if five repos are selected and three are queried,
+one nonempty response, one empty response and one error give **1 of 5**, with
+`queried = withBytes + empty + failed = 3`. Errors are logged in Actions.
+
+- Among selected repositories, those with a language or positive size are eligible.
+  The most recently pushed come first, up to `MAX_LANGUAGE_REPOS`. Use 0 to disable collection.
+- Each percentage uses the sum of [code bytes](https://docs.github.com/en/rest/repos/repos#list-repository-languages)
+  across all measured languages (`languageCoverage.totalBytes`), including ones below the display cutoff. The visible
+  rows may add up to less than 100%. Check the cap and failures before comparing days.
+- Top repositories use `4 × stars + 2 × forks`, with the most recent push first on ties.
+  This preserves the effective weighting. GitHub REST [returns stars in `watchers_count`](https://docs.github.com/en/rest/activity/starring#about-starring).
+  The legacy `totals.watchers` field is a deprecated alias for stars. Subscriber counts are not collected.
+- Open issues include [pull requests](https://docs.github.com/en/rest/issues/issues#about-issues).
+  Missing contribution data appears as `N/A` and adds no points to the profile grade.
+
+Run `node --test test/coverage.test.js` with Node 20+ to reproduce the example
+offline with synthetic responses. No token or package install is needed for this test.
+
 ## Manual run
 
 Open the Actions tab and run `Update generated GitHub stats` manually.
