@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:06:16.009Z",
+  "generatedAt": "2026-12-27T02:41:48.010Z",
   "owner": {
     "login": "voidful",
     "id": 10904842,
@@ -27,65 +27,74 @@
     "archivedRepoCount": 2
   },
   "totals": {
-    "stars": 4463,
+    "stars": 4464,
     "forks": 639,
-    "watchers": 4463,
+    "watchers": 4464,
     "openIssues": 75,
-    "sizeKB": 60396308,
-    "latestPushAt": "2026-12-26T22:04:52.000Z"
+    "sizeKB": 60403356,
+    "latestPushAt": "2026-12-27T02:40:57.000Z"
   },
   "contributions": {
     "year": 2026,
-    "totalContributions": 5826,
-    "commits": 1894,
+    "totalContributions": 6475,
+    "commits": 2366,
     "issues": 12,
-    "pullRequests": 186,
+    "pullRequests": 277,
     "pullRequestReviews": 0,
     "repositories": 46,
-    "restricted": 3688,
+    "restricted": 3774,
     "from": "2026-01-01T00:00:00.000Z",
-    "to": "2026-12-26T22:06:14.996Z"
+    "to": "2026-12-27T02:41:47.265Z"
+  },
+  "languageCoverage": {
+    "limit": 100,
+    "eligible": 138,
+    "queried": 100,
+    "withBytes": 99,
+    "empty": 1,
+    "failed": 0,
+    "totalBytes": 191288961
   },
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 119043846,
-      "percent": 61.55223612685264
+      "bytes": 119691664,
+      "percent": 62.57112975797908
     },
     {
       "name": "HTML",
-      "bytes": 28401529,
-      "percent": 14.685157428227352
+      "bytes": 26316499,
+      "percent": 13.757458278002774
     },
     {
       "name": "Python",
-      "bytes": 22818184,
-      "percent": 11.798260025587302
+      "bytes": 22556395,
+      "percent": 11.791791268080546
     },
     {
       "name": "JavaScript",
-      "bytes": 12765080,
-      "percent": 6.600250619743621
+      "bytes": 12802700,
+      "percent": 6.69285876878175
     },
     {
       "name": "Rust",
-      "bytes": 2986132,
-      "percent": 1.5439949913072426
+      "bytes": 3078380,
+      "percent": 1.6092826182478976
     },
     {
       "name": "CSS",
-      "bytes": 2519684,
-      "percent": 1.302815640995441
+      "bytes": 2465739,
+      "percent": 1.2890126994834792
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 1473847,
-      "percent": 0.7620602123259138
+      "percent": 0.7704819934695551
     },
     {
       "name": "Swift",
-      "bytes": 1132717,
-      "percent": 0.5856771819090938
+      "bytes": 844930,
+      "percent": 0.4417034812583879
     }
   ],
   "topRepos": [
@@ -95,13 +104,13 @@
       "url": "https://github.com/voidful/hung-yi-lee-skill",
       "description": "蒸餾李宏毅老師的skill，結合Karpathy的LLM，Fable 5和GPT6 加持 以及 本人親自訪談",
       "language": "HTML",
-      "stars": 1336,
+      "stars": 1337,
       "forks": 133,
       "openIssues": 0,
       "pushedAt": "2026-12-26T21:15:00Z",
       "archived": false,
       "fork": false,
-      "score": 5610
+      "score": 5614
     },
     {
       "name": "awesome-chatgpt-dataset",
@@ -140,7 +149,7 @@
       "stars": 312,
       "forks": 29,
       "openIssues": 0,
-      "pushedAt": "2026-12-26T20:19:49Z",
+      "pushedAt": "2026-12-27T01:10:26Z",
       "archived": false,
       "fork": false,
       "score": 1306
