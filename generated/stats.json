@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:29:07.236Z",
+  "generatedAt": "2026-12-29T01:59:52.683Z",
   "owner": {
     "login": "voidful",
     "id": 10904842,
@@ -12,8 +12,8 @@
     "profileUrl": "https://github.com/voidful",
     "avatarUrl": "https://avatars.githubusercontent.com/u/10904842?v=4",
     "createdAt": "2015-02-08T05:15:03Z",
-    "followers": 536,
-    "following": 338,
+    "followers": 537,
+    "following": 339,
     "publicRepos": 233,
     "publicGists": 5
   },
@@ -31,20 +31,20 @@
     "forks": 639,
     "watchers": 4465,
     "openIssues": 75,
-    "sizeKB": 60714286,
-    "latestPushAt": "2026-12-27T22:17:26.000Z"
+    "sizeKB": 61058204,
+    "latestPushAt": "2026-12-29T01:59:17.000Z"
   },
   "contributions": {
     "year": 2026,
-    "totalContributions": 7078,
-    "commits": 2696,
+    "totalContributions": 8419,
+    "commits": 3637,
     "issues": 12,
-    "pullRequests": 398,
+    "pullRequests": 710,
     "pullRequestReviews": 0,
     "repositories": 46,
-    "restricted": 3926,
+    "restricted": 4014,
     "from": "2026-01-01T00:00:00.000Z",
-    "to": "2026-12-27T22:29:06.115Z"
+    "to": "2026-12-29T01:59:51.456Z"
   },
   "languageCoverage": {
     "limit": 100,
@@ -53,48 +53,48 @@
     "withBytes": 99,
     "empty": 1,
     "failed": 0,
-    "totalBytes": 67165063
+    "totalBytes": 73788022
   },
   "languages": [
     {
       "name": "Python",
-      "bytes": 23022892,
-      "percent": 34.27807698177846
+      "bytes": 23142617,
+      "percent": 31.36365005149481
     },
     {
       "name": "HTML",
-      "bytes": 15730261,
-      "percent": 23.42030260583542
-    },
-    {
-      "name": "JavaScript",
-      "bytes": 12293830,
-      "percent": 18.303906005418323
+      "bytes": 15739735,
+      "percent": 21.33101629963736
     },
     {
       "name": "TypeScript",
-      "bytes": 9064440,
-      "percent": 13.495766392715215
+      "bytes": 15135049,
+      "percent": 20.51152556982758
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 12610383,
+      "percent": 17.09001360681548
     },
     {
       "name": "Rust",
-      "bytes": 2879943,
-      "percent": 4.2878587041599285
+      "bytes": 2949040,
+      "percent": 3.9966378282914263
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 1240152,
-      "percent": 1.8464242339800978
+      "percent": 1.6806955470360758
     },
     {
       "name": "CSS",
-      "bytes": 944116,
-      "percent": 1.4056653233541967
+      "bytes": 959500,
+      "percent": 1.3003465521815993
     },
     {
       "name": "Swift",
       "bytes": 850572,
-      "percent": 1.2663905340191521
+      "percent": 1.1527236764796325
     }
   ],
   "topRepos": [
@@ -163,7 +163,7 @@
       "stars": 215,
       "forks": 90,
       "openIssues": 1,
-      "pushedAt": "2026-12-27T17:25:58Z",
+      "pushedAt": "2026-12-28T21:40:31Z",
       "archived": false,
       "fork": false,
       "score": 1040
