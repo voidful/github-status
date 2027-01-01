@@ -23,14 +23,14 @@
             <text x="28" y="93" class="label" >HTML</text>
             
     <rect x="185" y="83" width="290" height="8" rx="4" fill="#eaeef2"/>
-    <rect x="185" y="83" width="177.24" height="8" rx="4" fill="#0969da"/>
+    <rect x="185" y="83" width="177.27" height="8" rx="4" fill="#0969da"/>
             <text x="490" y="93" class="small" >61.1%</text>
           
 
             <text x="28" y="122" class="label" >Python</text>
             
     <rect x="185" y="112" width="290" height="8" rx="4" fill="#eaeef2"/>
-    <rect x="185" y="112" width="61.61" height="8" rx="4" fill="#0969da"/>
+    <rect x="185" y="112" width="61.59" height="8" rx="4" fill="#0969da"/>
             <text x="490" y="122" class="small" >21.2%</text>
           
 
@@ -51,7 +51,7 @@
             <text x="28" y="209" class="label" >Jupyter Notebook</text>
             
     <rect x="185" y="199" width="290" height="8" rx="4" fill="#eaeef2"/>
-    <rect x="185" y="199" width="3.41" height="8" rx="4" fill="#0969da"/>
+    <rect x="185" y="199" width="3.40" height="8" rx="4" fill="#0969da"/>
             <text x="490" y="209" class="small" >1.2%</text>
           
 
